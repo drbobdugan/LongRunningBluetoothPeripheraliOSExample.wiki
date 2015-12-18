@@ -7,7 +7,30 @@ A minimized project that demonstrates how use Bluetooth LE bluetooth-peripheral 
 
 the code was derived from an Apple example located [here](https://developer.apple.com/library/ios/samplecode/BTLE_Transfer/Introduction/Intro.html)
 
-### LongRunningBluetoothPeripheraliOSExample Setup
+### Setup
+**READ CAREFULLY**: The setup for this project is very important if you want the iOS app to advertise its Bluetooth Peripheral LE services and the OSX app to be able see this advertising:
+
+For the iOS device:
+- uninstall the `LongRunningBluetoothPeripheraliOSExample` app from the iOS device
+- turn Bluetooth on the iOS device off
+- turn the iOS device off
+
+For the OSX device:
+- install the Apple `Bluetooth Explorer` utility from the xcode Hardware I/O Tooklit.
+- run the `Bluetooth Explorer` utility select `Tools -> Modify Software & Device Configuration`
+- check the boxes shown in the screenshot below, then press `Perform Actions` and wait for your computer to restart
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/ScreenshotII.png" height=500/>
+- after restart run the `Bluetooth Explorer` utility and select `Devices -> Low Energy Devices`
+
+For the iOS device again:
+- turn the iOS device on
+- turn Bluetooth on the iOS device on
+
+## LongRunningBluetoothPeripheraliOSExample
+
 The `LongRunningBluetoothPeripheraliOSExample` xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback). After downloading, building, deploying, and running the project you will see a simple UI:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/Screenshot.png" height=500/>
+
+to verify that the project is advertising correctly return to the OSX device, bring up the `Low Energy Devices` window and select `Start Scanning`.  You should see this:
+
