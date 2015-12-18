@@ -10,4 +10,4 @@ the code was derived from an Apple example located [here](https://developer.appl
 ### LongRunningBluetoothPeripheraliOSExample Setup
 The `LongRunningBluetoothPeripheraliOSExample` xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback). After downloading, building, deploying, and running the project you will see a simple UI:
 
-![screenshot](http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/Screenshot.png height=500)
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/Screenshot.png" height=500/>
