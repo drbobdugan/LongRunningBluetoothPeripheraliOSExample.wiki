@@ -32,5 +32,11 @@ The `LongRunningBluetoothPeripheraliOSExample` xcode project should be imported 
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/Screenshot.png" height=500/>
 
-to verify that the project is advertising correctly return to the OSX device, bring up the `Low Energy Devices` window and select `Start Scanning`.  You should see this:
+to verify that the project is advertising correctly return to the OSX device, goto the Bluetooth Explorer application, select `Devices->Low Energy Devices` and press the `Start Scanning` button.  You should see this:
+
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/ScreenshotII.png" height=500/>
+
+select iOS device (in this example it is `Crealock`) and you should see something like this:
+
+
 
