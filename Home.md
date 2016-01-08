@@ -48,7 +48,7 @@ If you do not see the service, then make sure that the iOS app is running.  If t
 
 If the service with the UUID  `E20A39F4-73F5-4BC4-A12F-17D1AD07A961` and the characteristic UUID `08590F7E-DB05-467E-8757-72F6FAEB13D4` is appearing in the Bluetooth Explorer Low Energy Devices tool, then you can run the OSX application `LongRunningBluetoothCentralOSXExample` located [here](https://github.com/drbobdugan/LongRunningBluetoothCentralOSXExample).
 
-When you run the OSX application with the iOS application in the foreground you will see this output:
+When you run the OSX application with the iOS application in the foreground you will see this output on the OSX side:
 
     2016-01-08 10:37:50.264 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationWillFinishLaunching:]
     2016-01-08 10:37:50.825 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationDidFinishLaunching:]:
@@ -75,3 +75,46 @@ When you run the OSX application with the iOS application in the foreground you 
     2016-01-08 10:37:51.293 CocoaBluetoothExample[1242:58939] -[AppDelegate centralManager:didDisconnectPeripheral:error:]: 
     2016-01-08 10:37:57.883 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationWillResignActive:]
     2016-01-08 10:37:57.884 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationDidResignActive:]
+
+You will see this output from the iOS app:
+
+    2016-01-08 10:12:12.008 BTLE Transfer[219:4082] -[AppDelegate application:didFinishLaunchingWithOptions:]: launchOptions:(null) FOREGROUND TASK
+    2016-01-08 10:12:12.009 BTLE Transfer[219:4082] State: Inactive, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:12:12.021 BTLE Transfer[219:4082] -[AppDelegate applicationDidBecomeActive:]
+    2016-01-08 10:12:13.201 BTLE Transfer[219:4082] -[AppDelegate peripheralManagerDidUpdateState:]: peripheralManager powered on.
+    2016-01-08 10:12:13.202 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:12:13.203 BTLE Transfer[219:4082] -[AppDelegate peripheralManager:didAddService:error:]: service:<CBMutableService: 0x13e606c30 Primary = YES, UUID = E20A39F4-73F5-4BC4-A12F-17D1AD07A961, Included Services = (null), Characteristics = (
+        "<CBMutableCharacteristic: 0x13e63e530 UUID = 08590F7E-DB05-467E-8757-72F6FAEB13D4, Value = (null), Properties = 0x10, Permissions = 0x1, Descriptors = (null), SubscribedCentrals = (\n)>"
+    )> error:(null) 
+    2016-01-08 10:12:13.204 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:12:18.688 BTLE Transfer[219:4082] __47-[AppDelegate peripheralManagerDidUpdateState:]_block_invoke: started advertising with ServiceUUID: E20A39F4-73F5-4BC4-A12F-17D1AD07A961 and CharacteristicUUID: 08590F7E-DB05-467E-8757-72F6FAEB13D4
+    2016-01-08 10:12:18.689 BTLE Transfer[219:4082] -[AppDelegate peripheralManagerDidStartAdvertising:error:]: peripheral:<CBPeripheralManager: 0x13e616880> error:(null) 
+    2016-01-08 10:12:18.690 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.251 BTLE Transfer[219:4082] -[AppDelegate peripheralManager:central:didSubscribeToCharacteristic:]: central subscribed to characteristic: localkey: kCBAdvDataLocalName dataserviceUUIDs: kCBAdvDataServiceUUIDs datasolicitedserviceuuidskey: kCBAdvDataSolicitedServiceUUIDs
+    2016-01-08 10:37:51.252 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.253 BTLE Transfer[219:4082] -[AppDelegate sendData]:
+    2016-01-08 10:37:51.255 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.255 BTLE Transfer[219:4082] Sent: Hello from a bluetoo
+    2016-01-08 10:37:51.257 BTLE Transfer[219:4082] -[AppDelegate peripheralManagerIsReadyToUpdateSubscribers:]:
+    2016-01-08 10:37:51.258 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.258 BTLE Transfer[219:4082] -[AppDelegate sendData]:
+    2016-01-08 10:37:51.259 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.259 BTLE Transfer[219:4082] Sent: th peripheral.  Hope
+    2016-01-08 10:37:51.260 BTLE Transfer[219:4082] -[AppDelegate peripheralManagerIsReadyToUpdateSubscribers:]:
+    2016-01-08 10:37:51.261 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.261 BTLE Transfer[219:4082] -[AppDelegate sendData]:
+    2016-01-08 10:37:51.262 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.262 BTLE Transfer[219:4082] Sent:  you get this just f
+    2016-01-08 10:37:51.263 BTLE Transfer[219:4082] -[AppDelegate peripheralManagerIsReadyToUpdateSubscribers:]:
+    2016-01-08 10:37:51.264 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.264 BTLE Transfer[219:4082] -[AppDelegate sendData]:
+    2016-01-08 10:37:51.265 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.265 BTLE Transfer[219:4082] Sent: ine!
+    2016-01-08 10:37:51.266 BTLE Transfer[219:4082] -[AppDelegate peripheralManagerIsReadyToUpdateSubscribers:]:
+    2016-01-08 10:37:51.267 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.268 BTLE Transfer[219:4082] -[AppDelegate sendData]:
+    2016-01-08 10:37:51.268 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:37:51.269 BTLE Transfer[219:4082] -[AppDelegate sendData]: send EOM succeeded.
+    2016-01-08 10:37:51.299 BTLE Transfer[219:4082] -[AppDelegate peripheralManager:central:didUnsubscribeFromCharacteristic:]: central unsubscribed from characteristic (s)
+    2016-01-08 10:37:51.301 BTLE Transfer[219:4082] State: Active, BackgroundTimeRemaining: Infinite
+    2016-01-08 10:46:09.318 BTLE Transfer[219:4082] -[AppDelegate applicationWillResignActive:]
