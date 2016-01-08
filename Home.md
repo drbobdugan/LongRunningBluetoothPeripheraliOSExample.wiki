@@ -58,8 +58,8 @@ When you run the OSX application with the iOS application in the foreground you 
     2016-01-08 10:37:51.080 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationDidBecomeActive:]
     2016-01-08 10:37:51.081 CocoaBluetoothExample[1242:58939] -[AppDelegate centralManager:didConnectPeripheral:]: Peripheral Connected
     2016-01-08 10:37:51.218 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didDiscoverCharacteristicsForService:error:]: service: <CBService: 0x61800006cc40>, service.UUID: Unknown (<e20a39f4 73f54bc4 a12f17d1 ad07a961>) service.characterisicts: (
-    "<CBCharacteristic: 0x6080000815e0>"
-)
+        "<CBCharacteristic: 0x6080000815e0>"
+    )
     2016-01-08 10:37:51.267 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateNotificationStateForCharacteristic:error:]: 
     2016-01-08 10:37:51.268 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateNotificationStateForCharacteristic:error:]: Notification began on <CBCharacteristic: 0x6080000815e0>
     2016-01-08 10:37:51.268 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateValueForCharacteristic:error:]: 
