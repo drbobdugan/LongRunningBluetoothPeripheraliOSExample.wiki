@@ -32,12 +32,46 @@ The `LongRunningBluetoothPeripheraliOSExample` xcode project should be imported 
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/Screenshot.png" height=500/>
 
-to verify that the project is advertising correctly return to the OSX device, goto the Bluetooth Explorer application, select `Devices->Low Energy Devices` and press the `Start Scanning` button.  You should see this:
+To verify that the project is advertising correctly return to the OSX device, goto the Bluetooth Explorer application, select `Devices->Low Energy Devices` and press the `Start Scanning` button.  You should see this:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/ScreenshotIII.png" height=500/>
 
-select iOS device (in this example it is `Crealock`) and you should see something like this:
-
+Select iOS device (in this example it is `Crealock`) and press the `Connect` button and you should see something like this:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/ScreenshotIV.png" height=500/>
 
+The most important service listed is the one with the UUID `E20A39F4-73F5-4BC4-A12F-17D1AD07A961`, that is the bluetooth service that the iOS app is advertising.  If you click on this service in bluetooth explorer you will see the characteristic UUID `08590F7E-DB05-467E-8757-72F6FAEB13D4`.
+
+If you do not see the service, then make sure that the iOS app is running.  If the iOS app is running, then stop the app and repeat the setup process described above.  Hopefully this will clear out the bluetooth caches on both devices.
+
+### Running the OSX Application
+
+If the service with the UUID  `E20A39F4-73F5-4BC4-A12F-17D1AD07A961` and the characteristic UUID `08590F7E-DB05-467E-8757-72F6FAEB13D4` is appearing in the Bluetooth Explorer Low Energy Devices tool, then you can run the OSX application `LongRunningBluetoothCentralOSXExample` located [here](https://github.com/drbobdugan/LongRunningBluetoothCentralOSXExample).
+
+When you run the OSX application with the iOS application in the foreground you will see this output:
+
+    2016-01-08 10:37:50.264 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationWillFinishLaunching:]
+    2016-01-08 10:37:50.825 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationDidFinishLaunching:]:
+    2016-01-08 10:37:50.830 CocoaBluetoothExample[1242:58939] $-[AppDelegate centralManagerDidUpdateState:]:
+    2016-01-08 10:37:50.830 CocoaBluetoothExample[1242:58939] -[AppDelegate centralManagerDidUpdateState:]: peripheral: <CBPeripheral: 0x6180000a33c0 identifier = 1DA9F086-BC69-4C3A-9384-A3EC78155506, Name = "Crealock", state = disconnected>
+    2016-01-08 10:37:51.080 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationWillBecomeActive:]
+    2016-01-08 10:37:51.080 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationDidBecomeActive:]
+    2016-01-08 10:37:51.081 CocoaBluetoothExample[1242:58939] -[AppDelegate centralManager:didConnectPeripheral:]: Peripheral Connected
+    2016-01-08 10:37:51.218 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didDiscoverCharacteristicsForService:error:]: service: <CBService: 0x61800006cc40>, service.UUID: Unknown (<e20a39f4 73f54bc4 a12f17d1 ad07a961>) service.characterisicts: (
+    "<CBCharacteristic: 0x6080000815e0>"
+)
+    2016-01-08 10:37:51.267 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateNotificationStateForCharacteristic:error:]: 
+    2016-01-08 10:37:51.268 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateNotificationStateForCharacteristic:error:]: Notification began on <CBCharacteristic: 0x6080000815e0>
+    2016-01-08 10:37:51.268 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateValueForCharacteristic:error:]: 
+    2016-01-08 10:37:51.268 CocoaBluetoothExample[1242:58939] Received: Hello from a bluetoo
+    2016-01-08 10:37:51.280 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateValueForCharacteristic:error:]: 
+    2016-01-08 10:37:51.280 CocoaBluetoothExample[1242:58939] Received: th peripheral.  Hope
+    2016-01-08 10:37:51.280 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateValueForCharacteristic:error:]: 
+    2016-01-08 10:37:51.280 CocoaBluetoothExample[1242:58939] Received:  you get this just f
+    2016-01-08 10:37:51.281 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateValueForCharacteristic:error:]: 
+    2016-01-08 10:37:51.281 CocoaBluetoothExample[1242:58939] Received: ine!
+    2016-01-08 10:37:51.292 CocoaBluetoothExample[1242:58939] -[AppDelegate peripheral:didUpdateValueForCharacteristic:error:]: 
+    2016-01-08 10:37:51.292 CocoaBluetoothExample[1242:58939] Received: EOM
+    2016-01-08 10:37:51.293 CocoaBluetoothExample[1242:58939] -[AppDelegate centralManager:didDisconnectPeripheral:error:]: 
+    2016-01-08 10:37:57.883 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationWillResignActive:]
+    2016-01-08 10:37:57.884 CocoaBluetoothExample[1242:58939] -[AppDelegate applicationDidResignActive:]
