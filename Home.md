@@ -1,4 +1,4 @@
-# LongRunningBluetoothPeripheraliOSExample
+## LongRunningBluetoothPeripheraliOSExample
 
 A minimized project that demonstrates how use Bluetooth LE bluetooth-peripheral to implement long running tasks. The project has two major pieces:
 
