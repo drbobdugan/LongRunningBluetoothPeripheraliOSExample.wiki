@@ -44,9 +44,24 @@ The most important service listed is the one with the UUID `E20A39F4-73F5-4BC4-A
 
 If you do not see the service, then make sure that the iOS app is running.  If the iOS app is running, then stop the app and repeat the setup process described above.  Hopefully this will clear out the bluetooth caches on both devices.
 
+### Discovering the iOS Device Bluetooth Low Energy UUID
+Download and install the OSX app `LightBlue`, a low energy bluetooth explorer.  This explorer will allow you to discover the peripheral UUID assigned to the iOS device by the iOS <-> OSX interaction. We need to use an OSX app separate from bluetooth explorer because there isn't a mechanism to display the peripheral UUID in bluetooth explorer. NOTE: This UUID is not unique to the iOS device, nor is it unique to the interaction over the long term, so periodically you may need to rediscover the peripheral UUID.
+
+Run `LightBlue`, click on the iOS device to connect, and press the button `View Log`.  You should see something that looks like this:
+
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskBluetoothPeripheraliOSExample/ScreenshotV.png" height=500/>
+
+Here the iOS device peripheral name is `Crealock`, but through the log file we see that the peripheral UUID is: `1DA9F086-BC69-4C3A-9384-A3EC78155506`.
+
 ### Running the OSX Application
 
-If the service with the UUID  `E20A39F4-73F5-4BC4-A12F-17D1AD07A961` and the characteristic UUID `08590F7E-DB05-467E-8757-72F6FAEB13D4` is appearing in the Bluetooth Explorer Low Energy Devices tool, then you can run the OSX application `LongRunningBluetoothCentralOSXExample` located [here](https://github.com/drbobdugan/LongRunningBluetoothCentralOSXExample).
+If the service with the UUID  `E20A39F4-73F5-4BC4-A12F-17D1AD07A961` and the characteristic UUID `08590F7E-DB05-467E-8757-72F6FAEB13D4` is appearing in the Bluetooth Explorer Low Energy Devices tool, then run the OSX application `LongRunningBluetoothCentralOSXExample` located [here](https://github.com/drbobdugan/LongRunningBluetoothCentralOSXExample).
+
+*NOTE*: Before running the application, edit the file `TransferService.h` replace the peripheral constant in this line:
+
+    #define PERIPHERAL_UUID                 @"1DA9F086-BC69-4C3A-9384-A3EC78155506"
+
+with the peripheral constant you discovered using `LightBlue`.
 
 When you run the OSX application with the iOS application in the foreground you will see this output on the OSX side:
 
